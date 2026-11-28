@@ -1,0 +1,350 @@
+@import "tailwindcss";
+
+/* ───────────────────────────────────────────────────────────
+   Registered color tokens → themes cross-fade smoothly.
+   ─────────────────────────────────────────────────────────── */
+@property --bg { syntax: "<color>"; inherits: true; initial-value: #f5f5f7; }
+@property --surface { syntax: "<color>"; inherits: true; initial-value: #fcfcfd; }
+@property --surface-2 { syntax: "<color>"; inherits: true; initial-value: #fcfcfd; }
+@property --ink { syntax: "<color>"; inherits: true; initial-value: #111; }
+@property --ink-2 { syntax: "<color>"; inherits: true; initial-value: #555; }
+@property --ink-3 { syntax: "<color>"; inherits: true; initial-value: #777; }
+@property --sep { syntax: "<color>"; inherits: true; initial-value: rgba(0,0,0,.1); }
+@property --amb-1 { syntax: "<color>"; inherits: true; initial-value: rgba(150,150,160,.3); }
+@property --amb-2 { syntax: "<color>"; inherits: true; initial-value: rgba(255,255,255,.9); }
+@property --amb-3 { syntax: "<color>"; inherits: true; initial-value: rgba(140,140,150,.2); }
+@property --glass-fill { syntax: "<color>"; inherits: true; initial-value: rgba(255,255,255,.56); }
+@property --glass-fill-clear { syntax: "<color>"; inherits: true; initial-value: rgba(255,255,255,.3); }
+@property --glass-fill-strong { syntax: "<color>"; inherits: true; initial-value: rgba(255,255,255,.8); }
+@property --glass-solid { syntax: "<color>"; inherits: true; initial-value: #fff; }
+@property --accent { syntax: "<color>"; inherits: true; initial-value: #3f78d0; }
+@property --accent-fill { syntax: "<color>"; inherits: true; initial-value: #3f78d0; }
+@property --accent-fg { syntax: "<color>"; inherits: true; initial-value: #fff; }
+@property --accent-soft { syntax: "<color>"; inherits: true; initial-value: rgba(63,120,208,.13); }
+@property --sel { syntax: "<color>"; inherits: true; initial-value: rgba(140,140,150,.18); }
+
+:root {
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+  --kb: 0px;
+  --type-scale: 1;
+  --density: 1;
+  --spec-x: 32%;
+  --spec-o: 1;
+  --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", Inter, "Segoe UI", Roboto, system-ui, sans-serif;
+  --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+}
+:root.theme-ready {
+  transition:
+    --bg 0.55s ease, --surface 0.55s ease, --surface-2 0.55s ease, --ink 0.4s ease, --ink-2 0.4s ease, --ink-3 0.4s ease,
+    --sep 0.5s ease, --amb-1 0.7s ease, --amb-2 0.7s ease, --amb-3 0.7s ease, --glass-fill 0.55s ease,
+    --glass-fill-clear 0.55s ease, --glass-fill-strong 0.55s ease, --glass-solid 0.55s ease, --accent 0.4s ease,
+    --accent-fill 0.4s ease, --accent-fg 0.4s ease, --accent-soft 0.4s ease, --sel 0.4s ease;
+}
+
+/* ───────────────────────────────────────────────────────────
+   Tailwind tokens — every utility resolves to these.
+   ─────────────────────────────────────────────────────────── */
+@theme inline {
+  --font-sans: var(--font-ui);
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-sep: var(--sep);
+  --color-sel: var(--sel);
+  --color-hover: var(--hover);
+  --color-accent: var(--accent);
+  --color-accent-fill: var(--accent-fill);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-ok: var(--ok);
+
+  /* type scale (Dynamic-Type aware) */
+  --text-largetitle: calc(28px * var(--type-scale));
+  --text-largetitle--line-height: 1.15;
+  --text-title: calc(20px * var(--type-scale));
+  --text-title--line-height: 1.25;
+  --text-body: calc(17px * var(--type-scale));
+  --text-body--line-height: 1.4;
+  --text-callout: calc(16px * var(--type-scale));
+  --text-callout--line-height: 1.4;
+  --text-sub: calc(15px * var(--type-scale));
+  --text-sub--line-height: 1.35;
+  --text-foot: calc(13px * var(--type-scale));
+  --text-foot--line-height: 1.35;
+  --text-cap: calc(12px * var(--type-scale));
+  --text-cap--line-height: 1.3;
+
+  /* continuous radii (inner = outer − padding) */
+  --radius-r1: 8px;
+  --radius-r2: 12px;
+  --radius-r3: 16px;
+  --radius-r4: 20px;
+  --radius-r5: 28px;
+  --radius-r6: 36px;
+}
+
+/* ───────────────────────────────────────────────────────────
+   Base
+   ─────────────────────────────────────────────────────────── */
+html, body, #root { height: 100%; }
+html { background: var(--bg); }
+body {
+  margin: 0;
+  font-family: var(--font-ui);
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+  overflow: hidden;
+  position: fixed;
+  inset: 0;
+}
+* { box-sizing: border-box; }
+@layer base {
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; touch-action: manipulation; }
+}
+input, textarea, select { font: inherit; color: inherit; caret-color: var(--accent); }
+input, textarea { user-select: text; -webkit-user-select: text; }
+::selection { background: color-mix(in srgb, var(--accent) 28%, transparent); }
+:focus { outline: none; }
+@layer base { :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } }
+.tnum { font-variant-numeric: tabular-nums; }
+.hide-scroll { scrollbar-width: none; -ms-overflow-style: none; }
+.hide-scroll::-webkit-scrollbar { display: none; }
+.scroll-y { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: var(--sep) transparent; }
+.scroll-x { scroll-padding-inline: 16px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; }
+.rounded-full { corner-shape: round; }
+@supports (corner-shape: squircle) {
+  .glass, .squircle, [class*="rounded-r"] { corner-shape: squircle; }
+  .glass::before, .glass::after { corner-shape: inherit; }
+}
+input[type="search"]::-webkit-search-cancel-button { display: none; }
+
+/* ───────────────────────────────────────────────────────────
+   Ambient layer — depth for glass to refract (single hue family)
+   ─────────────────────────────────────────────────────────── */
+.ambient { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: var(--bg); }
+.ambient i { position: absolute; border-radius: 50%; will-change: transform; }
+.amb-a { width: 82vmax; height: 82vmax; left: -28vmax; top: -34vmax; background: radial-gradient(closest-side, var(--amb-1), transparent); animation: drift-a 90s ease-in-out infinite alternate; }
+.amb-b { width: 70vmax; height: 70vmax; right: -26vmax; top: 18vh; background: radial-gradient(closest-side, var(--amb-2), transparent); animation: drift-b 110s ease-in-out infinite alternate; }
+.amb-c { width: 78vmax; height: 78vmax; left: -10vmax; bottom: -42vmax; background: radial-gradient(closest-side, var(--amb-3), transparent); animation: drift-c 100s ease-in-out infinite alternate; }
+.grain {
+  position: absolute; inset: 0; opacity: 0.03; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.4 -.2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+.dark .grain { opacity: 0.045; }
+@keyframes drift-a { to { transform: translate3d(9vmax, 6vmax, 0) scale(1.06); } }
+@keyframes drift-b { to { transform: translate3d(-10vmax, 8vmax, 0) scale(0.95); } }
+@keyframes drift-c { to { transform: translate3d(8vmax, -7vmax, 0) scale(1.08); } }
+
+@layer components {
+/* ───────────────────────────────────────────────────────────
+   Liquid Glass material
+   Depths: glass-1 (controls, chips, cards) · glass-2 (bars) · glass-3 (sheets, menus)
+   Variants: regular (default) · glass-clear · glass-tinted (primary actions only)
+   ─────────────────────────────────────────────────────────── */
+.glass {
+  --g-blur: 28px;
+  --g-fill: var(--glass-fill);
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--radius-r4);
+  background-color: var(--g-fill);
+  -webkit-backdrop-filter: blur(var(--g-blur)) saturate(170%) brightness(var(--glass-blur-bright));
+  backdrop-filter: blur(var(--g-blur)) saturate(170%) brightness(var(--glass-blur-bright));
+  box-shadow: var(--g-shadow);
+  transition: background-color 0.25s var(--ease-spring);
+}
+.glass-1 { --g-blur: 22px; --g-shadow: 0 0.5px 1px var(--shadow-contact), 0 6px 16px -6px var(--shadow-ambient), inset 0 1px 1px var(--inner-glow); }
+.glass-2 { --g-blur: 30px; --g-shadow: 0 1px 2px var(--shadow-contact), 0 12px 32px -10px var(--shadow-ambient), inset 0 1px 1px var(--inner-glow); }
+.glass-3 { --g-blur: 40px; --g-fill: var(--glass-fill-strong); --g-shadow: 0 2px 6px var(--shadow-contact), 0 28px 64px -14px var(--shadow-ambient), inset 0 1px 1px var(--inner-glow); }
+.glass-clear { --g-fill: var(--glass-fill-clear); --g-blur: 18px; }
+.glass-tinted { --g-fill: color-mix(in srgb, var(--accent-fill) 92%, transparent); color: var(--accent-fg); }
+.glass-flat { box-shadow: none; }
+
+/* 1px gradient hairline — brighter top-left, dimmer bottom-right */
+.glass::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(135deg, var(--glass-hi) 0%, var(--glass-lo) 34%, transparent 52%, var(--glass-lo) 80%, color-mix(in srgb, var(--glass-hi) 50%, transparent) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  z-index: 2;
+}
+/* specular sheen — thin, soft, shifts with pointer / scroll / tilt */
+.glass::after {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 56%; border-radius: inherit; pointer-events: none; z-index: -1;
+  background:
+    linear-gradient(to bottom, var(--glass-spec), transparent 2px),
+    radial-gradient(130% 120% at var(--spec-x) -20%, var(--glass-spec), transparent 62%);
+  opacity: calc(0.55 * var(--spec-o));
+  -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent);
+  mask-image: linear-gradient(to bottom, #000 30%, transparent);
+}
+.glass-tinted::after { opacity: calc(0.4 * var(--spec-o)); }
+.glass-tinted::before { background: linear-gradient(135deg, rgba(255,255,255,.7), rgba(255,255,255,.12) 40%, transparent 55%, rgba(255,255,255,.22)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+
+/* interactive glass: press brightens, hover lifts */
+.glass-press { cursor: pointer; }
+.glass-press:active { background-image: linear-gradient(rgba(255,255,255,0.2), rgba(255,255,255,0.2)); }
+.dark .glass-press:active { background-image: linear-gradient(rgba(255,255,255,0.1), rgba(255,255,255,0.1)); }
+@media (hover: hover) {
+  .glass-press:hover { background-image: linear-gradient(rgba(255,255,255,0.1), rgba(255,255,255,0.1)); }
+  .dark .glass-press:hover { background-image: linear-gradient(rgba(255,255,255,0.05), rgba(255,255,255,0.05)); }
+}
+.glass-tinted.glass-press:active, .glass-tinted.glass-press:hover { background-image: linear-gradient(rgba(255,255,255,0.14), rgba(255,255,255,0.14)); }
+
+/* edge lensing — Chromium renders SVG displacement inside backdrop-filter; others fall back to blur */
+html.lens .glass[data-lens] {
+  -webkit-backdrop-filter: var(--lens) blur(var(--g-blur)) saturate(170%) brightness(var(--glass-blur-bright));
+  backdrop-filter: var(--lens) blur(var(--g-blur)) saturate(170%) brightness(var(--glass-blur-bright));
+}
+
+/* fallbacks */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass { background-color: var(--glass-solid); }
+}
+html.rt .glass, html.rt .glass[data-lens] {
+  background-color: var(--glass-solid); background-image: none;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+html.rt .glass-tinted { background-color: var(--accent-fill); }
+html.rt .glass-3 { background-color: var(--surface); }
+html.rt .glass::after { display: none; }
+html.rt .ambient i { display: none; }
+html.rt .grain { display: none; }
+html.rt .edge-fade { backdrop-filter: none; -webkit-backdrop-filter: none; }
+html.rm .ambient i { animation: none; }
+html.rm *, html.rm *::before, html.rm *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+html.rm { --spec-o: 0.6; }
+@media (prefers-reduced-motion: reduce) { .ambient i { animation: none; } }
+
+}
+
+/* scroll edge effect — content softly blurs & fades beneath bars */
+.edge-fade { position: absolute; left: 0; right: 0; pointer-events: none; z-index: 20; }
+.edge-top {
+  top: 0; height: calc(var(--sat) + 44px + 20px);
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--bg) 82%, transparent) 0%, color-mix(in srgb, var(--bg) 40%, transparent) 55%, transparent);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent); mask-image: linear-gradient(to bottom, #000 45%, transparent);
+}
+.edge-bottom {
+  bottom: 0; height: calc(var(--sab) + 49px + 36px);
+  background: linear-gradient(to top, color-mix(in srgb, var(--bg) 82%, transparent) 0%, color-mix(in srgb, var(--bg) 40%, transparent) 55%, transparent);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  -webkit-mask-image: linear-gradient(to top, #000 45%, transparent); mask-image: linear-gradient(to top, #000 45%, transparent);
+}
+
+/* separators */
+.hairline-b { box-shadow: inset 0 -0.5px 0 var(--sep); }
+.hairline-t { box-shadow: inset 0 0.5px 0 var(--sep); }
+
+/* ───────────────────────────────────────────────────────────
+   Editor canvas (ProseMirror) — calm, near-solid, legible
+   ─────────────────────────────────────────────────────────── */
+.note-prose { font-size: var(--text-body); line-height: 1.58; color: var(--ink); outline: none; caret-color: var(--accent); user-select: text; -webkit-user-select: text; word-break: break-word; min-height: 40vh; }
+.note-prose > * + * { margin-top: 0.62em; }
+.note-prose p { margin: 0; }
+.note-prose p + p { margin-top: 0.62em; }
+.note-prose h1 { font-size: calc(26px * var(--type-scale)); line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; margin-top: 1.1em; }
+.note-prose h2 { font-size: calc(21px * var(--type-scale)); line-height: 1.25; font-weight: 650; letter-spacing: -0.015em; margin-top: 1em; }
+.note-prose h3 { font-size: calc(18px * var(--type-scale)); line-height: 1.3; font-weight: 600; margin-top: 0.9em; }
+.note-prose strong { font-weight: 650; }
+.note-prose a { color: var(--accent); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent); text-underline-offset: 3px; cursor: pointer; }
+.note-prose a.wikilink, .note-prose a[data-wiki] { text-decoration: none; background: var(--accent-soft); border-radius: 6px; padding: 1px 6px; margin: 0 1px; font-weight: 500; }
+.note-prose a[data-wiki]::before { content: "["; opacity: 0.5; margin-right: 1px; }
+.note-prose a[data-wiki]::after { content: "]"; opacity: 0.5; margin-left: 1px; }
+.note-prose mark { background: color-mix(in srgb, var(--c-amber) 34%, transparent); color: inherit; border-radius: 4px; padding: 0 2px; }
+.note-prose code { font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 0.88em; background: var(--sel); padding: 2px 6px; border-radius: 6px; }
+.note-prose pre { background: var(--surface-2); box-shadow: inset 0 0 0 0.5px var(--sep); border-radius: 12px; padding: 12px 14px; overflow-x: auto; font-size: 0.88em; line-height: 1.5; user-select: text; }
+.note-prose pre code { background: none; padding: 0; border-radius: 0; }
+.note-prose blockquote { margin-left: 0; padding: 2px 0 2px 16px; border-left: 3px solid color-mix(in srgb, var(--accent) 45%, transparent); color: var(--ink-2); }
+.note-prose hr { border: 0; height: 1px; background: var(--sep); margin: 1.4em 0; }
+.note-prose ul, .note-prose ol { padding-left: 1.4em; margin-block: 0.3em; }
+.note-prose ul { list-style: disc; } .note-prose ol { list-style: decimal; }
+.note-prose li::marker { color: var(--ink-3); }
+.note-prose li > p { margin: 0; }
+.note-prose li + li { margin-top: 0.2em; }
+.note-prose ul[data-type="taskList"] { list-style: none; padding-left: 0; }
+.note-prose ul[data-type="taskList"] ul[data-type="taskList"] { padding-left: 1.6em; margin-top: 0.2em; }
+.note-prose ul[data-type="taskList"] li { display: flex; align-items: flex-start; gap: 10px; }
+.note-prose ul[data-type="taskList"] li > label { flex: none; position: relative; width: 22px; height: calc(1em * 1.58); display: flex; align-items: center; user-select: none; }
+.note-prose ul[data-type="taskList"] li > label input { appearance: none; -webkit-appearance: none; margin: 0; cursor: pointer; width: 20px; height: 20px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--ink-3); background-color: transparent; background-repeat: no-repeat; background-position: center; background-size: 12px; transition: background-color .25s var(--ease-spring), box-shadow .25s var(--ease-spring), transform .25s var(--ease-spring); }
+.note-prose ul[data-type="taskList"] li > label input:checked { background-color: var(--accent-fill); box-shadow: inset 0 0 0 1.5px var(--accent-fill); background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12.5l4.5 4.5L19 7.5'/></svg>"); }
+html.fg-dark .note-prose ul[data-type="taskList"] li > label input:checked { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12.5l4.5 4.5L19 7.5'/></svg>"); }
+.note-prose ul[data-type="taskList"] li > label input:active { transform: scale(0.88); }
+.note-prose ul[data-type="taskList"] li > div { flex: 1; min-width: 0; }
+.note-prose ul[data-type="taskList"] li[data-checked="true"] > div { color: var(--ink-3); text-decoration: line-through; text-decoration-color: var(--ink-3); }
+.note-prose li[data-due]::after { content: attr(data-due); flex: none; align-self: flex-start; margin-top: 3px; font-size: calc(12px * var(--type-scale)); line-height: 1; padding: 4px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-variant-numeric: tabular-nums; }
+.note-prose li[data-due][data-checked="true"]::after { opacity: 0.5; }
+.note-prose img { max-width: 100%; height: auto; border-radius: 14px; display: block; margin-block: 0.8em; box-shadow: 0 0 0 0.5px var(--sep), 0 6px 20px -8px var(--shadow-ambient); }
+.note-prose img.ProseMirror-selectednode { outline: 2px solid var(--accent); outline-offset: 2px; }
+.note-prose table { border-collapse: separate; border-spacing: 0; width: 100%; table-layout: fixed; font-size: 0.94em; border-radius: 12px; box-shadow: 0 0 0 0.5px var(--sep); overflow: hidden; }
+.note-prose th, .note-prose td { padding: 8px 10px; border-right: 0.5px solid var(--sep); border-bottom: 0.5px solid var(--sep); vertical-align: top; position: relative; min-width: 60px; }
+.note-prose th { background: var(--sel); font-weight: 600; text-align: left; }
+.note-prose tr > *:last-child { border-right: 0; } .note-prose tr:last-child > * { border-bottom: 0; }
+.note-prose td > p, .note-prose th > p { margin: 0; }
+.note-prose .selectedCell::after { content: ""; position: absolute; inset: 0; background: var(--accent-soft); pointer-events: none; }
+.note-prose .tableWrapper { overflow-x: auto; margin-block: 0.8em; }
+.note-prose p.is-editor-empty:first-child::before { content: attr(data-placeholder); color: var(--ink-3); float: left; height: 0; pointer-events: none; }
+.note-prose div[data-attachment] { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); box-shadow: inset 0 0 0 0.5px var(--sep); font-size: 0.92em; cursor: pointer; user-select: none; }
+.note-prose div[data-attachment]::before { content: ""; width: 18px; height: 18px; flex: none; background: var(--accent); -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><path d='m21.4 11.1-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5'/></svg>") center/contain no-repeat; mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><path d='m21.4 11.1-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5'/></svg>") center/contain no-repeat; }
+.note-prose div[data-attachment]::after { content: attr(data-size-label); margin-left: auto; color: var(--ink-3); font-size: 0.85em; font-variant-numeric: tabular-nums; }
+.note-prose .search-hit { background: color-mix(in srgb, var(--accent) 24%, transparent); border-radius: 3px; }
+
+.title-input { background: transparent; border: 0; width: 100%; resize: none; overflow: hidden; font-size: var(--text-largetitle); line-height: 1.18; font-weight: 700; letter-spacing: -0.022em; color: var(--ink); padding: 0; display: block; }
+.title-input::placeholder { color: var(--ink-3); }
+
+/* type helper for mark highlights in search */
+mark.hit { background: color-mix(in srgb, var(--accent) 22%, transparent); color: inherit; border-radius: 3px; padding: 0 1px; }
+
+/* ranges (slider) */
+input[type="range"].glass-range { -webkit-appearance: none; appearance: none; background: transparent; width: 100%; height: 28px; }
+input[type="range"].glass-range::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: linear-gradient(to right, var(--accent-fill) var(--p, 50%), var(--sel) var(--p, 50%)); }
+input[type="range"].glass-range::-moz-range-track { height: 4px; border-radius: 4px; background: var(--sel); }
+input[type="range"].glass-range::-moz-range-progress { height: 4px; border-radius: 4px; background: var(--accent-fill); }
+input[type="range"].glass-range::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -11px; border-radius: 50%; background: rgba(255,255,255,0.96); box-shadow: 0 0 0 0.5px rgba(0,0,0,.12), 0 2px 6px rgba(0,0,0,.22), 0 6px 14px -4px rgba(0,0,0,.2); transition: transform .2s var(--ease-spring); }
+input[type="range"].glass-range:active::-webkit-slider-thumb { transform: scale(0.94); }
+input[type="range"].glass-range::-moz-range-thumb { width: 26px; height: 26px; border: 0; border-radius: 50%; background: rgba(255,255,255,0.96); box-shadow: 0 2px 6px rgba(0,0,0,.22); }
+
+@media print { body { position: static; overflow: visible; } }
+
+/* control parts */
+.tap:active > .glass-press { background-image: linear-gradient(rgba(255,255,255,0.2), rgba(255,255,255,0.2)); }
+.dark .tap:active > .glass-press { background-image: linear-gradient(rgba(255,255,255,0.1), rgba(255,255,255,0.1)); }
+.thumb {
+  background: var(--glass-fill-strong);
+  box-shadow: 0 0.5px 1px var(--shadow-contact), 0 4px 10px -3px var(--shadow-ambient), inset 0 0.5px 0.5px var(--glass-hi);
+}
+html.rt .thumb { background: var(--surface); }
+.glass-lite { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+
+/* page + pane surfaces */
+.page-bg {
+  background:
+    radial-gradient(70vmax 70vmax at 0% 0%, var(--amb-1), transparent 70%),
+    radial-gradient(60vmax 60vmax at 100% 45%, var(--amb-2), transparent 70%),
+    radial-gradient(70vmax 70vmax at 20% 110%, var(--amb-3), transparent 70%),
+    var(--bg);
+}
+html.rt .page-bg { background: var(--bg); }
+.canvas-pane {
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  box-shadow: 0 0 0 0.5px var(--sep), 0 1px 2px var(--shadow-contact), 0 20px 50px -20px var(--shadow-ambient);
+}
+html.rt .canvas-pane { background: var(--surface); }
